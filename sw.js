@@ -1,5 +1,5 @@
 /* Keeps a copy of the page on the phone. The newest version always comes first; the copy is used when the connection is slow or gone. */
-const V = 'mtc-b9ac8461f9', CORE = ['./', 'fonts/grotesk.woff2'];
+const V = 'mtc-d508fef426', CORE = ['./', 'fonts/grotesk.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('mtc-') && n !== V).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 const save = (key, r) => { if (r.ok) { const c = r.clone(); caches.open(V).then(x => x.put(key, c)); } return r; };
